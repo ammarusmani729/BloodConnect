@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap');
+.bc-launch, .bc-launch * { box-sizing: border-box; }
+.bc-launch { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100dvh; width: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); background: linear-gradient(155deg, #b91c1c 0%, #a51620 48%, #450a0a 100%); color: #fff8f2; font-family: 'Instrument Sans', system-ui, sans-serif; }
+.bc-launch-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bc-launch-art i { position: absolute; width: clamp(180px, 45vw, 420px); aspect-ratio: 1; border-radius: 0 70% 70% 70%; transform: rotate(45deg); background: #450a0a; opacity: .22; }
+.bc-launch-art i:nth-child(1) { top: -15%; right: -15%; }
+.bc-launch-art i:nth-child(2) { top: 38%; left: -24%; background: #ef4444; opacity: .18; }
+.bc-launch-art i:nth-child(3) { bottom: -18%; right: 3%; }
+.bc-launch-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bc-brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-weight: 700; font-size: 18px; }
+.bc-brand-icon { width: 40px; height: 40px; border-radius: 12px; background: #f7f3f0; display: grid; place-items: center; }
+.bc-brand-icon svg { width: 23px; height: 23px; }
+.bc-language { display: flex; padding: 4px; border: 1px solid #ffffff40; border-radius: 99px; background: #450a0a80; }
+.bc-language button { border: 0; border-radius: 99px; color: inherit; background: transparent; padding: 7px 10px; min-height: 36px; cursor: pointer; font-weight: 600; }
+.bc-language button[aria-pressed="true"] { background: #f7f3f0; color: #450a0a; }
+.bc-language button[lang="ur"] { font-family: 'Noto Nastaliq Urdu', serif; line-height: 1.8; }
+.bc-signature { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 0; gap: 8px; }
+.bc-crest { width: clamp(36px, 6vw, 52px); height: auto; color: #f7f3f0; }
+.bc-flourish { width: clamp(140px, 34vw, 220px); height: auto; fill: none; stroke: #ffedea; stroke-width: 1.7; stroke-linecap: round; opacity: .85; }
+.bc-flourish-bottom { width: clamp(180px, 45vw, 270px); }
+.bc-signature h1 { margin: 0; font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; font-weight: 700; font-size: clamp(28px, 7.5vw, 64px); line-height: 2.1; color: #fff8f2; text-shadow: 0 3px 12px #450a0a40; }
+.bc-signature p, .bc-launch-progress p { margin: 0; color: #ffedea; }
+.bc-signature p { font-size: clamp(16px, 2.5vw, 22px); }
+.bc-launch-actions { display: flex; flex-direction: column; gap: 12px; }
+.bc-launch-actions button { min-height: 56px; border-radius: 20px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; transition: transform .12s ease, background .12s ease; }
+.bc-launch-actions button:active { transform: scale(.99); }
+.bc-login { background: #f7f3f0; color: #450a0a; border: 2px solid #f7f3f0; box-shadow: 0 8px 22px #450a0a30; }
+.bc-signup { color: #fff8f2; background: transparent; border: 2px solid #ffedea; }
+.bc-launch-actions small { color: #ffedea; opacity: .85; text-align: center; font-size: 13px; margin-top: 5px; }
+.bc-launch-progress { display: grid; justify-items: center; gap: 10px; font-size: 13px; }
+.bc-progress-track { width: 180px; height: 6px; border-radius: 99px; background: #ffffff30; overflow: hidden; }
+.bc-progress-track span { display: block; height: 100%; background: #f7f3f0; transform-origin: left; animation: bc-progress 3.5s cubic-bezier(.2,0,0,1) both; }
+@keyframes bc-progress { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+.bc-launch button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@media (min-width: 768px) { .bc-launch { padding: 40px max(40px, calc((100vw - 1200px) / 2)); } .bc-launch-actions { flex-direction: row; justify-content: center; flex-wrap: wrap; } .bc-launch-actions button { min-width: 190px; padding: 0 32px; } .bc-launch-actions small { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .bc-progress-track span { animation: none; } .bc-launch-actions button { transition: none; } }
